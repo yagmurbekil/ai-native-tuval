@@ -1,0 +1,42 @@
+{
+  "note": "Beklenen kararları insan onaylar. Test düştü diye bu dosya güncellenmez; yalnızca bilinçli bir davranış değişikliğinde güncellenir.",
+  "context": { "now": "2026-12-24T10:00", "weekday": "Perşembe", "timezone": "Europe/Istanbul" },
+  "cases": [
+    { "id": "geri-sayim", "intent": "15 Ocak 2027 saat 09:00'daki final sınavıma geri sayım koy",
+      "expect": { "action": "create", "widget": { "type": "countdown", "title": "Final sınavı", "color": "mercan", "w": 4, "h": 3, "target": "2027-01-15T09:00", "showProgress": false } },
+      "check": ["target"] },
+    { "id": "yapilacaklar", "intent": "Bugünkü yapılacaklarım: rapor yaz, spor yap, annemi ara",
+      "expect": { "action": "create", "widget": { "type": "todo", "title": "Bugün", "color": "yesil", "w": 3, "h": 4, "items": [ { "text": "Rapor yaz", "done": false }, { "text": "Spor yap", "done": false }, { "text": "Annemi ara", "done": false } ] } },
+      "check": ["items.length"] },
+    { "id": "hava", "intent": "İstanbul hava durumu",
+      "expect": { "action": "create", "widget": { "type": "weather", "title": "İstanbul hava durumu", "color": "mavi", "w": 4, "h": 3, "city": "İstanbul", "days": 3 } },
+      "check": ["city"] },
+    { "id": "saat", "intent": "Tokyo'da saat kaç, hep görmek istiyorum",
+      "expect": { "action": "create", "widget": { "type": "clock", "title": "Tokyo", "color": "gri", "w": 3, "h": 2, "timezone": "Asia/Tokyo" } },
+      "check": ["timezone"] },
+    { "id": "grafik", "intent": "Şu notlarımın grafiğini çiz: Fizik 70, Kimya 85, Matematik 92",
+      "expect": { "action": "create", "widget": { "type": "chart", "title": "Notlarım", "color": "mor", "w": 5, "h": 4, "chartKind": "bar", "labels": ["Fizik", "Kimya", "Matematik"], "values": [70, 85, 92], "unit": "" } },
+      "check": ["values", "chartKind"] },
+    { "id": "sayac", "intent": "Günde 8 bardak su içmek istiyorum, takip edeyim",
+      "expect": { "action": "create", "widget": { "type": "counter", "title": "Su", "color": "mavi", "w": 3, "h": 3, "value": 0, "goal": 8, "step": 1, "unit": "bardak" } },
+      "check": ["goal", "value"] },
+    { "id": "pomodoro", "intent": "Ders çalışmak için pomodoro",
+      "expect": { "action": "create", "widget": { "type": "timer", "title": "Pomodoro", "color": "mercan", "w": 3, "h": 3, "minutes": 25, "breakMinutes": 5 } },
+      "check": ["minutes", "breakMinutes"] },
+    { "id": "baglanti", "intent": "GitHub ve YouTube kısayollarım olsun",
+      "expect": { "action": "create", "widget": { "type": "link", "title": "Kısayollar", "color": "gri", "w": 3, "h": 3, "links": [ { "label": "GitHub", "url": "https://github.com/" }, { "label": "YouTube", "url": "https://www.youtube.com/" } ] } },
+      "check": ["links.length"] },
+    { "id": "not", "intent": "Şunu not al: Proje fikri, kampüs için ikinci el kitap uygulaması",
+      "expect": { "action": "create", "widget": { "type": "note", "title": "Proje fikri", "color": "sari", "w": 3, "h": 3, "text": "Kampüs için ikinci el kitap uygulaması" } },
+      "check": [] },
+    { "id": "iyilestir", "intent": "Geri sayıma ilerleme çubuğu ekle",
+      "boxes": [ { "id": "b1", "type": "countdown", "title": "Final sınavı", "color": "mercan", "w": 4, "h": 3, "target": "2027-01-15T09:00", "showProgress": false, "start": "2026-12-20T09:00" } ],
+      "expect": { "action": "update", "targetId": "b1", "widget": { "type": "countdown", "title": "Final sınavı", "color": "mercan", "w": 4, "h": 3, "target": "2027-01-15T09:00", "showProgress": true } },
+      "check": ["target", "showProgress"] }
+  ],
+  "metamorphic": {
+    "note": "Aynı niyetin farklı yazımları aynı kutu türünü ve şehri vermeli.",
+    "sameAs": "hava",
+    "variants": ["istanbul     hava durumu", "İSTANBUL HAVA DURUMU", "istanbul hava durumu?!", "istanbul hva durmu", "ISTANBUL hava durumu"]
+  }
+}

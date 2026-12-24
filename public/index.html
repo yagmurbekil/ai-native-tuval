@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://geocoding-api.open-meteo.com https://api.open-meteo.com; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Bomboş başlayan, sen söyledikçe şekillenen kişisel sayfa.">
+  <title>Tuval</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/gridstack.min.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <main id="login" hidden>
+    <form id="login-form" class="sheet" autocomplete="on">
+      <h1>Tuval</h1>
+      <p>Bomboş başlar, sen söyledikçe şekillenir.</p>
+      <label>Kullanıcı adı
+        <input name="username" autocomplete="username" required minlength="2" maxlength="24" autocapitalize="none" spellcheck="false">
+      </label>
+      <label>Parola
+        <input name="password" type="password" autocomplete="current-password" required minlength="4">
+      </label>
+      <p class="form-error" role="alert" id="login-error"></p>
+      <button class="primary" name="mode" value="login">Giriş yap</button>
+      <button class="quiet" name="mode" value="register">Yeni hesap oluştur</button>
+      <p class="hint">Hesabın ve kutuların yalnızca bu tarayıcıda saklanır. Başka yerde kullandığın bir parolayı yazma.</p>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <header>
+      <strong>Tuval</strong>
+      <span id="who"></span>
+      <button class="quiet" id="open-settings">API anahtarı</button>
+      <button class="quiet" id="logout">Çıkış yap</button>
+    </header>
+
+    <main id="canvas" aria-label="Tuval"><div class="grid-stack"></div></main>
+
+    <section id="dock" aria-label="Komut">
+      <div id="status" role="status" aria-live="polite" hidden>
+        <p id="status-text"></p>
+        <div id="status-actions"></div>
+      </div>
+      <form id="command">
+        <button type="button" id="focus-chip" hidden></button>
+        <input id="intent" maxlength="500" autocomplete="off" aria-label="Ne istiyorsun?" enterkeyhint="send">
+        <button type="button" id="mic" class="quiet" aria-pressed="false" hidden>Konuş</button>
+        <button class="primary" id="send">Gönder</button>
+      </form>
+    </section>
+  </div>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>Gemini API anahtarı</h2>
+      <p>Sitenin kendi anahtarı varsa burayı boş bırakabilirsin. Kendi anahtarını yazarsan yalnızca bu tarayıcıda saklanır ve istekler doğrudan Google'a gider.</p>
+      <label>Anahtar
+        <input id="api-key" type="password" autocomplete="off" spellcheck="false">
+      </label>
+      <p class="hint"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio'dan ücretsiz anahtar al</a></p>
+      <div class="row">
+        <button class="primary" value="save">Kaydet</button>
+        <button class="quiet" value="cancel">Vazgeç</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/gridstack-all.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

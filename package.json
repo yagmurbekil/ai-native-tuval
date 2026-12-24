@@ -1,0 +1,22 @@
+{
+  "name": "ai-native-tuval",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Boş tuvalden, kullanıcının niyetiyle şekillenen AI-native web sayfası",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env scripts/dev-server.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test:e2e:update": "playwright test --update-snapshots",
+    "eval": "node --env-file-if-exists=.env scripts/eval.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@playwright/test": "^1.66.1",
+    "gridstack": "^14.1.1"
+  }
+}
