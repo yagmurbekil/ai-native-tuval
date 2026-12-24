@@ -13,17 +13,20 @@
 <body>
   <main id="login" hidden>
     <form id="login-form" class="sheet" autocomplete="on">
-      <h1>Tuval</h1>
-      <p>Bomboş başlar, sen söyledikçe şekillenir.</p>
+      <h1 id="login-title">Tuval</h1>
+      <p id="login-lead">Bomboş başlar, sen söyledikçe şekillenir.</p>
       <label>Kullanıcı adı
         <input name="username" autocomplete="username" required minlength="2" maxlength="24" autocapitalize="none" spellcheck="false">
       </label>
       <label>Parola
         <input name="password" type="password" autocomplete="current-password" required minlength="4">
       </label>
+      <label id="repeat-field" hidden>Parola (tekrar)
+        <input name="repeat" type="password" autocomplete="new-password" minlength="4" disabled>
+      </label>
       <p class="form-error" role="alert" id="login-error"></p>
-      <button class="primary" name="mode" value="login">Giriş yap</button>
-      <button class="quiet" name="mode" value="register">Yeni hesap oluştur</button>
+      <button class="primary" id="login-submit">Giriş yap</button>
+      <button type="button" class="quiet" id="login-switch">Yeni hesap oluştur</button>
       <p class="hint">Hesabın ve kutuların yalnızca bu tarayıcıda saklanır. Başka yerde kullandığın bir parolayı yazma.</p>
     </form>
   </main>

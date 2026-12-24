@@ -4,8 +4,8 @@ Bomboş başlayan, sen ne istediğini söyledikçe şekillenen kişisel bir sayf
 
 YZM301 bonus ödevi, 2. kısım.
 
-- **Canlı link:** CANLI_LINK
-- **Demo videosu:** VIDEO_LINK
+- **Canlı link:** https://ai-native-tuval-project.vercel.app/
+- **Demo videosu:** https://youtu.be/bmKBte1culU
 
 | Boş tuval | Dolu tuval |
 |---|---|
@@ -15,7 +15,7 @@ YZM301 bonus ödevi, 2. kısım.
 
 | # | Özellik | Nasıl? |
 |---|---|---|
-| Z1 | Giriş | Kullanıcı adı ve parola ile yerel oturum. Parola PBKDF2 ile özetlenir. Her kullanıcı kendi tuvalini görür. |
+| Z1 | Giriş | Kayıt ve giriş ekranı, kullanıcı adı ve parola ile yerel oturum. Parola PBKDF2 ile özetlenir. Her kullanıcı kendi tuvalini görür. |
 | Z2 | Boş tuval | İlk girişte hiçbir hazır kutu yoktur. |
 | Z3 | Niyetten kutu | Yazarak ya da "Konuş" düğmesiyle (Web Speech API). |
 | Z4 | Onay | Kutu tuvalde kesikli çerçeveyle önizlenir. Düğmeyle ya da "evet" / "hayır" yazarak karar verilir. |
@@ -84,7 +84,7 @@ Dersteki kural: ucuz test sık, pahalı test seyrek.
 | Tarayıcı ve ekran görüntüsü | `npm run test:e2e` | Z1–Z7 ve Z9 akışları, HTML enjeksiyonu, dar ekran, boş ve dolu tuvalin onaylı görüntüsü |
 | Gerçek LLM (eval) | `npm run eval` | Golden set, iki çağrının aynı hash'i verip vermediği, 5 metamorfik varyant |
 
-**Yerel sonuç (24 Aralık 2026, Windows, Chrome):** `npm test` 19/19, `npm run test:e2e` 10/10. Bu iki katman LLM'i çağırmaz; yanıtlar golden dosyadan gelir. Onaylı görüntüler Windows'ta alındı, başka işletim sisteminde yeniden onaylanmaları gerekir.
+**Yerel sonuç (24 Aralık 2026, Windows, Chrome):** `npm test` 19/19, `npm run test:e2e` 11/11. Bu iki katman LLM'i çağırmaz; yanıtlar golden dosyadan gelir. Onaylı görüntüler Windows'ta alındı, başka işletim sisteminde yeniden onaylanmaları gerekir.
 
 ### Gerçek LLM sonucu
 

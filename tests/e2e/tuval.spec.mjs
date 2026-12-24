@@ -25,10 +25,12 @@ async function setup(page) {
   return ai;
 }
 
-async function enter(page, name = 'deneme', mode = 'Yeni hesap oluştur') {
+async function enter(page, name = 'deneme', isNew = true) {
+  if (isNew) await page.getByRole('button', { name: 'Yeni hesap oluştur' }).click();
   await page.getByLabel('Kullanıcı adı').fill(name);
-  await page.getByLabel('Parola').fill('sinama-1234');
-  await page.getByRole('button', { name: mode }).click();
+  await page.getByLabel('Parola', { exact: true }).fill('sinama-1234');
+  if (isNew) await page.getByLabel('Parola (tekrar)').fill('sinama-1234');
+  await page.getByRole('button', { name: isNew ? 'Hesabı oluştur' : 'Giriş yap' }).click();
   await expect(page.locator('#app')).toBeVisible();
 }
 
@@ -53,13 +55,37 @@ test('Z1 Z2: giriş, boş tuval ve kullanıcıların ayrı tuvali', async ({ pag
   await enter(page, 'mehmet');
   await expect(cards(page)).toHaveCount(0);
   await page.getByRole('button', { name: 'Çıkış yap' }).click();
-  await enter(page, 'ayşe', 'Giriş yap');
+  await enter(page, 'ayşe', false);
   await expect(cards(page)).toHaveCount(1);
   await page.getByRole('button', { name: 'Çıkış yap' }).click();
   await page.getByLabel('Kullanıcı adı').fill('ayşe');
-  await page.getByLabel('Parola').fill('yanlış-parola');
+  await page.getByLabel('Parola', { exact: true }).fill('yanlış-parola');
   await page.getByRole('button', { name: 'Giriş yap' }).click();
   await expect(page.locator('#login-error')).toContainText('yanlış');
+});
+
+test('Z1: kayıt ekranı parolaları karşılaştırır, alınmış adı reddeder ve hesabı bildirir', async ({ page }) => {
+  await setup(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Yeni hesap oluştur' }).click();
+  await expect(page.getByRole('heading', { name: 'Hesap oluştur' })).toBeVisible();
+  await page.getByLabel('Kullanıcı adı').fill('zeynep');
+  await page.getByLabel('Parola', { exact: true }).fill('sinama-1234');
+  await page.getByLabel('Parola (tekrar)').fill('baska-1234');
+  await page.getByRole('button', { name: 'Hesabı oluştur' }).click();
+  await expect(page.locator('#login-error')).toHaveText('Parolalar aynı değil.');
+  await page.getByLabel('Parola (tekrar)').fill('sinama-1234');
+  await page.getByRole('button', { name: 'Hesabı oluştur' }).click();
+  await expect(page.locator('#status-text')).toContainText('Hesabın oluşturuldu, hoş geldin zeynep');
+  await page.getByRole('button', { name: 'Çıkış yap' }).click();
+  await page.getByRole('button', { name: 'Yeni hesap oluştur' }).click();
+  await page.getByLabel('Kullanıcı adı').fill('zeynep');
+  await page.getByLabel('Parola', { exact: true }).fill('sinama-1234');
+  await page.getByLabel('Parola (tekrar)').fill('sinama-1234');
+  await page.getByRole('button', { name: 'Hesabı oluştur' }).click();
+  await expect(page.locator('#login-error')).toContainText('alınmış');
+  await page.getByRole('button', { name: 'Zaten hesabım var' }).click();
+  await expect(page.getByLabel('Parola (tekrar)')).toBeHidden();
 });
 
 test('Z3 Z4: niyet önizleme olur; hayır denirse kaybolur, evet denirse kalır', async ({ page }) => {
@@ -236,6 +262,8 @@ test('ekran görüntüsü: boş ve dolu tuval onaylı görüntüyle aynı', asyn
   await setup(page);
   await page.goto('/');
   await enter(page, 'defne');
+  await page.reload(); // karşılama mesajı görüntüye girmesin
+  await expect(page.locator('#app')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   await expect(page).toHaveScreenshot('bos-tuval.png');
   for (const id of ['geri-sayim', 'yapilacaklar', 'hava', 'grafik', 'sayac', 'pomodoro', 'saat']) await add(page, id);

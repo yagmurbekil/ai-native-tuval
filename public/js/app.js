@@ -12,6 +12,7 @@ let boxes = new Map(); // id -> { id, spec, state, el, tick }
 let pending = null;    // { kind, id, layout, prevSpec, prevState } onay bekleyen karar
 let focusId = '';
 let busy = false;
+let registering = false; // giriş kartı kayıt ekranını mı gösteriyor
 let session = 0;       // çıkış yapılınca yoldaki yanıtı geçersiz kılar
 
 /* ---------- Tuval ---------- */
@@ -355,15 +356,37 @@ function closeApp() {
   $('login').hidden = false;
 }
 
+function setRegister(on) {
+  registering = on;
+  const form = $('login-form');
+  $('login-title').textContent = on ? 'Hesap oluştur' : 'Tuval';
+  $('login-lead').textContent = on ? 'Bir kullanıcı adı ve parola belirle.' : 'Bomboş başlar, sen söyledikçe şekillenir.';
+  $('login-submit').textContent = on ? 'Hesabı oluştur' : 'Giriş yap';
+  $('login-switch').textContent = on ? 'Zaten hesabım var' : 'Yeni hesap oluştur';
+  $('repeat-field').hidden = !on;
+  form.repeat.disabled = !on;
+  form.repeat.required = on;
+  form.repeat.value = '';
+  form.password.autocomplete = on ? 'new-password' : 'current-password';
+  $('login-error').textContent = '';
+}
+
+$('login-switch').onclick = () => {
+  setRegister(!registering);
+  $('login-form').username.focus();
+};
 $('login-form').onsubmit = async (e) => {
   e.preventDefault();
   const form = e.target;
-  const action = e.submitter?.value === 'register' ? store.register : store.login;
+  const isNew = registering;
   $('login-error').textContent = '';
   try {
-    const name = await action(form.username.value, form.password.value);
+    if (isNew && form.password.value !== form.repeat.value) throw new Error('Parolalar aynı değil.');
+    const name = await (isNew ? store.register : store.login)(form.username.value, form.password.value);
     form.reset();
+    setRegister(false);
     openApp(name);
+    if (isNew) say(`Hesabın oluşturuldu, hoş geldin ${name}. İlk kutunu istemek için aşağıya yaz.`);
   } catch (err) {
     $('login-error').textContent = err.message;
   }
